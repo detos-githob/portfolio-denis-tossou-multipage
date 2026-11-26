@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Étude de cas CDC Hub : intranet SharePoint | Denis Tossou</title>
+<meta name="description" content="Comment j'ai refondu l'intranet de la CDC Bénin en Digital Workplace : plus de dix WebParts SPFx, un design system complet, sans droits d'administrateur.">
+<meta name="author" content="Denis Tossou">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://denistossou.com/etude-de-cas-cdc-hub">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Denis Tossou">
+<meta property="og:title" content="Étude de cas CDC Hub : intranet SharePoint | Denis Tossou">
+<meta property="og:description" content="Comment j'ai refondu l'intranet de la CDC Bénin en Digital Workplace : plus de dix WebParts SPFx, un design system complet, sans droits d'administrateur.">
+<meta property="og:url" content="https://denistossou.com/etude-de-cas-cdc-hub">
+<meta property="og:image" content="https://denistossou.com/assets/img/intranet-cdc-hub-accueil.webp">
+<meta property="og:image:width" content="1580">
+<meta property="og:image:height" content="778">
+<meta property="og:image:alt" content="Denis Tossou — Référent digital au Bénin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Étude de cas CDC Hub : intranet SharePoint | Denis Tossou">
+<meta name="twitter:description" content="Comment j'ai refondu l'intranet de la CDC Bénin en Digital Workplace : plus de dix WebParts SPFx, un design system complet, sans droits d'administrateur.">
+<meta name="twitter:image" content="https://denistossou.com/assets/img/intranet-cdc-hub-accueil.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="preload" as="image" href="/assets/img/intranet-cdc-hub-accueil.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://denistossou.com/etude-de-cas-cdc-hub#article","headline":"CDC Hub : refondre l'intranet d'une institution financière en véritable espace de travail numérique","description":"Comment j'ai refondu l'intranet de la CDC Bénin en Digital Workplace : plus de dix WebParts SPFx, un design system complet, sans droits d'administrateur.","image":"https://denistossou.com/assets/img/intranet-cdc-hub-accueil.webp","inLanguage":"fr-FR","author":{"@id":"https://denistossou.com/#person"},"publisher":{"@id":"https://denistossou.com/#person"},"mainEntityOfPage":"https://denistossou.com/etude-de-cas-cdc-hub","about":["SharePoint","SharePoint Framework (SPFx)","Intranet"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://denistossou.com/"},{"@type":"ListItem","position":2,"name":"Réalisations","item":"https://denistossou.com/projets"},{"@type":"ListItem","position":3,"name":"CDC Hub","item":"https://denistossou.com/etude-de-cas-cdc-hub"}]}]}</script>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="Denis Tossou — accueil"><img src="/assets/img/logo-header.png" alt="Denis Tossou" class="logo-img" width="386" height="200"></a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/intranet-sharepoint">Intranets</a>
+      <a href="/projets" class="active" aria-current="page">Réalisations</a>
+      <a href="/services">Services</a>
+      <a href="/blog/">Blog</a>
+      <a href="/a-propos">À propos</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a href="/contact" class="btn btn-dark">
+        <span class="btn-label"><span class="lbl-long">Discuter d'un projet</span><span class="lbl-short">Contact</span></span>
+        <span class="btn-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="/">Accueil</a>
+    <a href="/intranet-sharepoint">Intranets</a>
+    <a href="/projets">Réalisations</a>
+    <a href="/services">Services</a>
+    <a href="/blog/">Blog</a>
+    <a href="/a-propos">À propos</a>
+    <a href="/contact">Contact</a>
+  </div>
+</header>
+<main>
+<section class="case-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> / <a href="/projets">Réalisations</a> / CDC Hub</nav>
+    <span class="eyebrow">Étude de cas · Intranet SharePoint</span>
+    <h1>CDC Hub : refondre l'intranet d'une institution financière en véritable espace de travail numérique</h1>
+    <p class="lead">Pour la Caisse des Dépôts et Consignations du Bénin, j'ai conçu et développé une suite de WebParts SharePoint sur mesure qui transforme l'intranet institutionnel en point d'entrée unique pour les collaborateurs.</p>
+    <dl class="case-meta">
+      <div><dt>Client</dt><dd>CDC Bénin</dd></div>
+      <div><dt>Mon rôle</dt><dd>Conception, développement, design system</dd></div>
+      <div><dt>Plateforme</dt><dd>SharePoint Online · Microsoft 365</dd></div>
+      <div><dt>Livrables</dt><dd>10+ WebParts SPFx</dd></div>
+    </dl>
+    <div class="browser-frame reveal in">
+      <div class="browser-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="url">intranet · CDC Hub — page d'accueil</span></div>
+      <img src="/assets/img/intranet-cdc-hub-accueil.webp" alt="Page d'accueil de CDC Hub : salutation personnalisée, météo et accès rapides aux applications métier, filtrables par direction" width="1580" height="778" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<div class="container case-body">
+  <aside class="case-toc" aria-label="Sommaire">
+    <a href="#contexte">Contexte</a>
+    <a href="#contraintes">Contraintes</a>
+    <a href="#solution">La solution</a>
+    <a href="#webparts">Les WebParts</a>
+    <a href="#technique">Défis techniques</a>
+    <a href="#stack">Stack</a>
+  </aside>
+  <div class="case-content">
+    <section id="contexte">
+      <h2>Contexte</h2>
+      <p>L'intranet de la CDC Bénin existait, mais restait un site d'information classique. Les collaborateurs devaient jongler entre plusieurs sites et outils pour trouver une note de service, un document, un collègue ou l'application métier dont ils avaient besoin.</p>
+      <p>L'objectif : en faire un <strong>Digital Workplace</strong>, c'est-à-dire un espace de travail unique, fidèle à l'identité de l'institution, qui rassemble l'information, les documents, les personnes et les applications de chaque direction.</p>
+    </section>
+
+    <section id="contraintes">
+      <h2>Contraintes</h2>
+      <ul class="dots">
+        <li><strong>Aucun droit d'administrateur sur le tenant Microsoft 365.</strong> Toutes les solutions devaient fonctionner côté navigateur, avec les droits de chaque utilisateur. Chaque package <code>.sppkg</code> est installé une fois par un administrateur dans le catalogue d'applications.</li>
+        <li><strong>Une identité visuelle forte</strong> à respecter sur l'ensemble des modules, en mode clair comme en mode sombre.</li>
+        <li><strong>Un site en français</strong> (fr-FR), avec des noms de bibliothèques traduits qu'il faut gérer correctement dans le code.</li>
+        <li><strong>Plusieurs directions</strong> aux besoins différents, dont les contenus et applications doivent être ciblés.</li>
+      </ul>
+    </section>
+
+    <section id="solution">
+      <h2>La solution</h2>
+      <p>Plutôt qu'un gros composant unique, j'ai construit une <strong>suite de WebParts SPFx indépendantes</strong>, chacune responsable d'un usage, et toutes alignées sur un même <strong>design system</strong> : jetons CSS, composants React réutilisables, architecture SCSS commune et mode sombre.</p>
+      <p>Chaque WebPart se configure depuis le panneau de propriétés de SharePoint. Les contributeurs gèrent donc leurs contenus sans toucher au code.</p>
+    </section>
+
+    <section id="webparts">
+      <h2>Les WebParts développées</h2>
+      <div class="wp-grid">
+        <div class="wp-item"><code>CDC Hub</code><h3>Page d'accueil et accès rapides</h3><p>Salutation personnalisée, profil, applications métier avec filtres par direction, favoris.</p></div>
+        <div class="wp-item"><code>Notes de service</code><h3>Diffusion ciblée et suivi de lecture</h3><p>Bibliothèque de PDF en grille ou liste, espace d'administration, diffusion par direction, suivi des lectures.</p></div>
+        <div class="wp-item"><code>Centre de recherche</code><h3>Recherche unifiée</h3><p>Un seul champ pour retrouver documents et pages, via l'API de recherche SharePoint (KQL).</p></div>
+        <div class="wp-item"><code>Annuaire &amp; Gouvernance</code><h3>Annuaire et organigramme</h3><p>Annuaire du personnel, organigramme chargé à la demande, espace RH et gouvernance avec rôles d'administration.</p></div>
+        <div class="wp-item"><code>Actualités &amp; Événements</code><h3>Communication interne</h3><p>Plusieurs mises en page, favoris, mentions « j'aime », et agenda relié à Power Automate pour les invitations.</p></div>
+        <div class="wp-item"><code>Documents</code><h3>Gestion documentaire</h3><p>Favoris, statistiques d'usage et tableau de bord des documents.</p></div>
+        <div class="wp-item"><code>Media Center</code><h3>Médiathèque</h3><p>Explorateur de dossiers, galeries, recherche et envoi de fichiers.</p></div>
+        <div class="wp-item"><code>Sondages &amp; Engagement</code><h3>Sondages internes</h3><p>Votes nominatifs avec vue d'administration, accès restreint par permissions, export CSV et Power BI.</p></div>
+        <div class="wp-item"><code>Instant Messenger</code><h3>Messagerie instantanée</h3><p>Widget de discussion flottant, compatible mode sombre.</p></div>
+        <div class="wp-item"><code>Viva Engage</code><h3>Réseau social d'entreprise</h3><p>Intégration de Viva Engage dans un conteneur aux couleurs de l'institution.</p></div>
+      </div>
+    </section>
+
+    <section id="technique">
+      <h2>Défis techniques résolus</h2>
+      <div class="challenge"><h3>Styles perdus au chargement</h3><p>Le service worker de SharePoint empêchait parfois l'application des styles. Solution : injection contrôlée des styles au démarrage de la WebPart (<code>load-themed-styles</code> dans <code>onInit()</code>).</p></div>
+      <div class="challenge"><h3>« Afficher tout » dans une page dédiée</h3><p>Ouvrir une WebPart seule, en pleine page, dans un nouvel onglet : création automatique d'une page d'application SharePoint qui reprend les réglages de l'instance (PnPjs).</p></div>
+      <div class="challenge"><h3>Site en français</h3><p>Une bibliothèque recherchée par son nom affiché (« Site Pages ») introuvable sur un site traduit : remplacement par l'adresse relative, qui ne dépend pas de la langue.</p></div>
+      <div class="challenge"><h3>Envoi de fichiers fiable</h3><p>Conflit de jeton de sécurité (double digest CSRF) avec <code>SPHttpClient</code> : pipeline d'envoi réécrit et sécurisé, avec gestion complète des erreurs.</p></div>
+      <div class="challenge"><h3>Déploiements sans conflit</h3><p>Conflits dans le catalogue d'applications entre deux versions d'un même package : identifiants régénérés et alias distincts.</p></div>
+    </section>
+
+    <section id="stack">
+      <h2>Stack technique</h2>
+      <div class="tags" style="display:flex;flex-wrap:wrap;gap:8px;">
+        <span class="tag-mono">SharePoint Online</span><span class="tag-mono">SPFx 1.18</span><span class="tag-mono">React</span><span class="tag-mono">TypeScript</span><span class="tag-mono">PnPjs v3</span><span class="tag-mono">Fluent UI</span><span class="tag-mono">SCSS modules</span><span class="tag-mono">SharePoint Search (KQL)</span><span class="tag-mono">Power Automate</span><span class="tag-mono">Power BI</span>
+      </div>
+      <p style="margin-top:26px;">Vous voulez un intranet de ce niveau pour votre organisation ? <a href="/intranet-sharepoint" style="color:var(--orange-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;">Découvrez l'offre intranet</a> ou <a href="https://wa.me/2290166659250?text=Bonjour%20Denis%2C%20je%20souhaite%20r%C3%A9server%20un%20appel%20de%2030%20min%20pour%20parler%20d%27un%20projet%20d%27intranet." target="_blank" rel="noopener" style="color:var(--orange-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px;">réservez un appel de 30 min</a>.</p>
+    </section>
+  </div>
+</div>
+
+<section class="cta-banner reveal in">
+  <div class="inner">
+    <h2>Et si votre intranet était le prochain ?</h2>
+    <a href="https://wa.me/2290166659250" class="chat-link" target="_blank" rel="noopener">Pour une réponse rapide : <span class="ic"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.6 1.4 4.9 3.6 6.5L5 21l4.1-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-3.8 10-8.5S17.5 2 12 2Z"/></svg></span> Écrivez sur WhatsApp</a>
+    <div class="row"><a href="/contact?service=intranet" class="btn btn-primary"><span class="btn-label">Demander un devis</span><span class="btn-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="logo" aria-label="Denis Tossou — accueil"><img src="/assets/img/logo-footer.png" alt="Denis Tossou" class="logo-img footer-logo" width="386" height="200" loading="lazy" decoding="async"></a>
+      <p>Développeur d'intranets SharePoint et d'applications web.<br>Hèvié, Abomey-Calavi, Bénin</p>
+      <div class="footer-social">
+        <a href="mailto:info@denistossou.com" class="icon-chip" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a href="https://wa.me/2290166659250" class="icon-chip" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.6 1.4 4.9 3.6 6.5L5 21l4.1-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-3.8 10-8.5S17.5 2 12 2Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/denis-tossou26" class="icon-chip" aria-label="LinkedIn" target="_blank" rel="noopener me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/detos-githob" class="icon-chip" aria-label="GitHub" target="_blank" rel="noopener me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5.1 5.1 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5.1 5.1 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul><li><a href="/intranet-sharepoint">Intranets SharePoint</a></li><li><a href="/etude-de-cas-cdc-hub">Étude de cas CDC Hub</a></li><li><a href="/projets">Réalisations</a></li><li><a href="/services">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/a-propos">À propos</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul><li><a href="mailto:info@denistossou.com">info@denistossou.com</a></li><li><a href="https://wa.me/2290166659250" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+2290140407616">+229 01 40 40 76 16</a></li><li><a href="https://www.linkedin.com/in/denis-tossou26" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/detos-githob" target="_blank" rel="noopener me">GitHub</a></li></ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Denis Tossou. Tous droits réservés.</span>
+    <span>Conçu et développé par Denis Tossou</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/2290166659250" class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+  <span class="wa-tooltip">Discuter sur WhatsApp</span>
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.6 1.4 4.9 3.6 6.5L5 21l4.1-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-3.8 10-8.5S17.5 2 12 2Z"/></svg>
+</a>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

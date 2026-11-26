@@ -38,7 +38,7 @@ function applyReveal(scope){
 applyReveal(document);
 
 /* ========================= TYPEWRITER — rôle dans le hero ========================= */
-const roles = ["Développeur web","Designer UI/UX","Gestionnaire de campagnes digitales","Référent digital"];
+const roles = ["Développeur SharePoint / SPFx","Développeur React & TypeScript","Intégrateur Power Platform","Concepteur d'intranets sur mesure"];
 const typedEl = document.getElementById('typedRole');
 if (typedEl && !reduceMotion) {
   let ri=0, ci=0, deleting=false;
@@ -58,85 +58,65 @@ if (typedEl && !reduceMotion) {
   setTimeout(tickRole, 1500);
 }
 
-/* ========================= HERO CAROUSEL (4 slides, 4e = code) ========================= */
-const heroSlides = document.querySelectorAll('.hero-slide');
-const heroDots = document.querySelectorAll('.hero-dots button');
-if (heroSlides.length) {
-  let activeHero = 0;
-  let heroTimer = null;
-
-  function goToHeroSlide(i){
-    heroSlides[activeHero].classList.remove('active');
-    heroDots[activeHero] && heroDots[activeHero].classList.remove('active');
-    activeHero = i;
-    heroSlides[activeHero].classList.add('active');
-    heroDots[activeHero] && heroDots[activeHero].classList.add('active');
-    if (activeHero === heroSlides.length - 1) startCodeTyping();
-  }
-  function nextHeroSlide(){ goToHeroSlide((activeHero + 1) % heroSlides.length); }
-  function startHeroTimer(){
-    if (reduceMotion) return;
-    clearInterval(heroTimer);
-    heroTimer = setInterval(nextHeroSlide, 4500);
-  }
-  heroDots.forEach((d,i)=> d.addEventListener('click', ()=>{ goToHeroSlide(i); startHeroTimer(); }));
-  const heroBlob = document.querySelector('.hero-blob');
-  if (heroBlob) {
-    heroBlob.addEventListener('mouseenter', ()=> clearInterval(heroTimer));
-    heroBlob.addEventListener('mouseleave', ()=> startHeroTimer());
-  }
-  startHeroTimer();
-
-  const codeLines = [
-    [{t:'tok-com', v:'// portfolio de Denis Tossou'}],
-    [{t:'tok-key', v:'const '}, {t:'', v:'skills = ['}, {t:'tok-str', v:"'dev'"}, {t:'', v:', '}, {t:'tok-str', v:"'design'"}, {t:'', v:', '}, {t:'tok-str', v:"'ads'"}, {t:'', v:'];'}],
-    [{t:'tok-key', v:'function '}, {t:'tok-fn', v:'buildProject'}, {t:'', v:'(idée) {'}],
-    [{t:'', v:'  return idée'}],
-    [{t:'', v:'    .'}, {t:'tok-fn', v:'design'}, {t:'', v:'()'}],
-    [{t:'', v:'    .'}, {t:'tok-fn', v:'develop'}, {t:'', v:'()'}],
-    [{t:'', v:'    .'}, {t:'tok-fn', v:'promote'}, {t:'', v:'();'}],
-    [{t:'', v:'}'}],
-    [{t:'tok-tag', v:'<'}, {t:'tok-key', v:'site'}, {t:'tok-tag', v:' status='}, {t:'tok-str', v:'"en ligne"'}, {t:'tok-tag', v:' />'}],
-  ];
-  const codeBody = document.getElementById('codeBody');
-  let codeTypingStarted = false;
-
-  function startCodeTyping(){
-    if (!codeBody || codeTypingStarted || reduceMotion) return;
-    codeTypingStarted = true;
-    codeBody.innerHTML = '';
-    let lineIndex = 0;
-    function typeLine(){
-      if (lineIndex >= codeLines.length) return;
-      const lineDiv = document.createElement('div');
-      lineDiv.className = 'code-line';
-      codeBody.appendChild(lineDiv);
-      const tokens = codeLines[lineIndex];
-      let tokenIndex = 0, charIndex = 0;
-      function typeChar(){
-        if (tokenIndex >= tokens.length) {
-          lineIndex++;
-          setTimeout(typeLine, 160);
-          return;
-        }
-        const token = tokens[tokenIndex];
-        let span = lineDiv.lastChild;
-        if (!span || span.dataset.tok !== String(tokenIndex)) {
-          span = document.createElement('span');
-          span.className = token.t;
-          span.dataset.tok = String(tokenIndex);
-          lineDiv.appendChild(span);
-        }
-        charIndex++;
-        span.textContent = token.v.slice(0, charIndex);
-        if (charIndex >= token.v.length) { tokenIndex++; charIndex = 0; }
-        setTimeout(typeChar, 14);
+/* ========================= HERO — fenêtre de code (WebPart SPFx tapée) ========================= */
+const codeLines = [
+  [{t:'tok-com', v:'// CDC Hub · WebPart « Accès rapide »'}],
+  [{t:'tok-key', v:'export default class '}, {t:'tok-fn', v:'AccesRapide'}],
+  [{t:'', v:'  '}, {t:'tok-key', v:'extends '}, {t:'tok-fn', v:'BaseClientSideWebPart'}, {t:'', v:' {'}],
+  [{t:'', v:'  '}, {t:'tok-key', v:'public '}, {t:'tok-fn', v:'render'}, {t:'', v:'(): void {'}],
+  [{t:'', v:'    '}, {t:'tok-key', v:'const '}, {t:'', v:'sp = '}, {t:'tok-fn', v:'spfi'}, {t:'', v:'().'}, {t:'tok-fn', v:'using'}, {t:'', v:'('}, {t:'tok-fn', v:'SPFx'}, {t:'', v:'(ctx));'}],
+  [{t:'', v:'    ReactDom.'}, {t:'tok-fn', v:'render'}, {t:'', v:'('}],
+  [{t:'', v:'      '}, {t:'tok-tag', v:'<Hub '}, {t:'', v:'sp={sp} '}, {t:'tok-tag', v:'theme='}, {t:'tok-str', v:'"cdcb" '}, {t:'tok-tag', v:'/>'}, {t:'', v:','}],
+  [{t:'', v:'      this.domElement);'}],
+  [{t:'', v:'  }'}],
+  [{t:'', v:'}'}],
+];
+const codeBody = document.getElementById('codeBody');
+function renderCodeInstant(){
+  codeBody.innerHTML = codeLines.map(line => '<div class="code-line">' +
+    line.map(tk => `<span class="${tk.t}">${tk.v.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`).join('') + '</div>').join('');
+}
+function startCodeTyping(){
+  if (!codeBody || codeBody.dataset.started) return;
+  codeBody.dataset.started = '1';
+  if (reduceMotion) { renderCodeInstant(); return; }
+  codeBody.innerHTML = '';
+  let lineIndex = 0;
+  function typeLine(){
+    if (lineIndex >= codeLines.length) return;
+    const lineDiv = document.createElement('div');
+    lineDiv.className = 'code-line';
+    codeBody.appendChild(lineDiv);
+    const tokens = codeLines[lineIndex];
+    let tokenIndex = 0, charIndex = 0;
+    function typeChar(){
+      if (tokenIndex >= tokens.length) { lineIndex++; setTimeout(typeLine, 120); return; }
+      const token = tokens[tokenIndex];
+      let span = lineDiv.lastChild;
+      if (!span || span.dataset.tok !== String(tokenIndex)) {
+        span = document.createElement('span');
+        span.className = token.t;
+        span.dataset.tok = String(tokenIndex);
+        lineDiv.appendChild(span);
       }
-      typeChar();
+      charIndex++;
+      span.textContent = token.v.slice(0, charIndex);
+      if (charIndex >= token.v.length) { tokenIndex++; charIndex = 0; }
+      setTimeout(typeChar, 16);
     }
-    typeLine();
+    typeChar();
   }
-  if (heroSlides[3] && heroSlides[3].classList.contains('active')) startCodeTyping();
+  typeLine();
+}
+if (codeBody) {
+  if ('IntersectionObserver' in window) {
+    const codeIO = new IntersectionObserver((entries)=>{
+      if (entries.some(e => e.isIntersecting)) { startCodeTyping(); codeIO.disconnect(); }
+    }, {threshold:0.3});
+    codeIO.observe(codeBody);
+  } else {
+    renderCodeInstant();
+  }
 }
 
 /* ========================= COMPTEURS ANIMÉS (stats) ========================= */
@@ -213,7 +193,7 @@ function sitePath(p){
   return /^https?:\/\//.test(p) ? p : '/' + p.replace(/^\/+/,'');
 }
 
-const categoryLabels = { developpement: 'Développement', design: 'Design', marketing: 'Marketing digital' };
+const categoryLabels = { intranet: 'Intranet & Microsoft 365', developpement: 'Développement', design: 'Design', marketing: 'Marketing digital' };
 
 function projectCardHTML(p, i){
   const thumbClass = p.imageStyle === 'contain' ? 'thumb logo-thumb' : 'thumb';
@@ -226,8 +206,9 @@ function projectCardHTML(p, i){
     ? `<ul class="did-list">${p.features.map(f => `<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>${escapeHTML(f)}</li>`).join('')}</ul>`
     : '';
 
+  const internal = /^\/(?!\/)/.test(p.link || '');
   const ctaHTML = p.link
-    ? `<div class="card-cta"><a href="${escapeHTML(p.link)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span class="btn-label">Voir le projet</span><span class="btn-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div>`
+    ? `<div class="card-cta"><a href="${escapeHTML(p.link)}"${internal ? '' : ' target="_blank" rel="noopener"'} class="btn btn-ghost btn-sm"><span class="btn-label">${internal ? "Lire l'étude de cas" : 'Voir le projet'}</span><span class="btn-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></div>`
     : '';
 
   return `

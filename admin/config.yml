@@ -38,6 +38,7 @@ collections:
                 name: "category"
                 widget: "select"
                 options:
+                  - { label: "Intranet & Microsoft 365", value: "intranet" }
                   - { label: "Développement", value: "developpement" }
                   - { label: "Design", value: "design" }
                   - { label: "Marketing digital", value: "marketing" }

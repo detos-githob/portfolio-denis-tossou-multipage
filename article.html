@@ -16,18 +16,19 @@
 
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a href="/" class="logo"><img src="/assets/img/logo-header.png" alt="Denis Tossou" class="logo-img" width="386" height="200"></a>
-    <nav class="main-nav">
+    <a href="/" class="logo" aria-label="Denis Tossou — accueil"><img src="/assets/img/logo-header.png" alt="Denis Tossou" class="logo-img" width="386" height="200"></a>
+    <nav class="main-nav" aria-label="Navigation principale">
       <a href="/">Accueil</a>
-      <a href="/a-propos">À propos</a>
-      <a href="/projets">Projets</a>
-      <a href="/blog/" class="active">Blog</a>
+      <a href="/intranet-sharepoint">Intranets</a>
+      <a href="/projets">Réalisations</a>
       <a href="/services">Services</a>
+      <a href="/blog/" class="active" aria-current="page">Blog</a>
+      <a href="/a-propos">À propos</a>
       <a href="/contact">Contact</a>
     </nav>
     <div class="header-cta">
       <a href="/contact" class="btn btn-dark">
-        <span class="btn-label">Discutons</span>
+        <span class="btn-label"><span class="lbl-long">Discuter d'un projet</span><span class="lbl-short">Contact</span></span>
         <span class="btn-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
       </a>
       <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -35,10 +36,11 @@
   </div>
   <div class="mobile-nav">
     <a href="/">Accueil</a>
-    <a href="/a-propos">À propos</a>
-    <a href="/projets">Projets</a>
-    <a href="/blog/">Blog</a>
+    <a href="/intranet-sharepoint">Intranets</a>
+    <a href="/projets">Réalisations</a>
     <a href="/services">Services</a>
+    <a href="/blog/">Blog</a>
+    <a href="/a-propos">À propos</a>
     <a href="/contact">Contact</a>
   </div>
 </header>
@@ -69,25 +71,27 @@
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a href="/" class="logo"><img src="/assets/img/logo-footer.png" alt="Denis Tossou" class="logo-img footer-logo" width="386" height="200" loading="lazy" decoding="async"></a>
-      <p>Référent digital<br>Hèvié, Abomey-Calavi, Bénin</p>
+      <a href="/" class="logo" aria-label="Denis Tossou — accueil"><img src="/assets/img/logo-footer.png" alt="Denis Tossou" class="logo-img footer-logo" width="386" height="200" loading="lazy" decoding="async"></a>
+      <p>Développeur d'intranets SharePoint et d'applications web.<br>Hèvié, Abomey-Calavi, Bénin</p>
       <div class="footer-social">
-        <a href="mailto:info@denistossou.com" class="icon-chip" aria-label="Email"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
-        <a href="https://wa.me/2290166659250" class="icon-chip" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.6 1.4 4.9 3.6 6.5L5 21l4.1-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-3.8 10-8.5S17.5 2 12 2Z"/></svg></a>
+        <a href="mailto:info@denistossou.com" class="icon-chip" aria-label="Email"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a href="https://wa.me/2290166659250" class="icon-chip" aria-label="WhatsApp" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.6 1.4 4.9 3.6 6.5L5 21l4.1-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-3.8 10-8.5S17.5 2 12 2Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/denis-tossou26" class="icon-chip" aria-label="LinkedIn" target="_blank" rel="noopener me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/detos-githob" class="icon-chip" aria-label="GitHub" target="_blank" rel="noopener me"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5.1 5.1 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5.1 5.1 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg></a>
       </div>
     </div>
     <div class="footer-col">
       <h5>Navigation</h5>
-      <ul><li><a href="/a-propos">À propos</a></li><li><a href="/projets">Projets</a></li><li><a href="/blog/">Blog</a></li><li><a href="/services">Services</a></li><li><a href="/a-propos#cv">CV</a></li></ul>
+      <ul><li><a href="/intranet-sharepoint">Intranets SharePoint</a></li><li><a href="/etude-de-cas-cdc-hub">Étude de cas CDC Hub</a></li><li><a href="/projets">Réalisations</a></li><li><a href="/services">Services</a></li><li><a href="/blog/">Blog</a></li><li><a href="/a-propos">À propos</a></li></ul>
     </div>
     <div class="footer-col">
       <h5>Contact</h5>
-      <ul><li><a href="mailto:info@denistossou.com">info@denistossou.com</a></li><li><a href="https://wa.me/2290166659250" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+2290140407616">+229 01 40 40 76 16</a></li></ul>
+      <ul><li><a href="mailto:info@denistossou.com">info@denistossou.com</a></li><li><a href="https://wa.me/2290166659250" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+2290140407616">+229 01 40 40 76 16</a></li><li><a href="https://www.linkedin.com/in/denis-tossou26" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/detos-githob" target="_blank" rel="noopener me">GitHub</a></li></ul>
     </div>
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Denis Tossou. Tous droits réservés.</span>
-    <span>Site en plusieurs pages</span>
+    <span>Conçu et développé par Denis Tossou</span>
   </div>
 </footer>
 

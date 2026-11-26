@@ -161,7 +161,7 @@ function blogCard(a, i, headingTag = 'h2') {
         </a>`;
 }
 
-const CATEGORY_LABELS = { developpement: 'Développement', design: 'Design', marketing: 'Marketing digital' };
+const CATEGORY_LABELS = { intranet: 'Intranet & Microsoft 365', developpement: 'Développement', design: 'Design', marketing: 'Marketing digital' };
 
 /** Carte de projet — même balisage que projectCardHTML() dans js/main.js */
 function projectCard(p, i) {
@@ -172,8 +172,10 @@ function projectCard(p, i) {
   const features = (p.features && p.features.length)
     ? `\n          <ul class="did-list">${p.features.map((f) => `<li>${CHECK}${esc(f)}</li>`).join('')}</ul>`
     : '';
+  // Lien interne (ex. étude de cas) : même onglet ; lien externe : nouvel onglet
+  const internal = /^\/(?!\/)/.test(p.link || '');
   const cta = p.link
-    ? `\n          <div class="card-cta"><a href="${esc(p.link)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><span class="btn-label">Voir le projet</span><span class="btn-arrow">${ARROW}</span></a></div>`
+    ? `\n          <div class="card-cta"><a href="${esc(p.link)}"${internal ? '' : ' target="_blank" rel="noopener"'} class="btn btn-ghost btn-sm"><span class="btn-label">${internal ? "Lire l'étude de cas" : 'Voir le projet'}</span><span class="btn-arrow">${ARROW}</span></a></div>`
     : '';
   return `        <div class="p-card reveal ${delay}" data-category="${esc(p.category)}">
           <div class="${thumbClass}">
@@ -336,6 +338,11 @@ blogIndex = replaceBetween(
 write(blogIndexFile, blogIndex);
 console.log(`✓ /blog/ : ${articles.length} carte(s) d'article`);
 
+// Accueil : les 3 derniers articles
+const homeFile = 'index.html';
+write(homeFile, replaceBetween(read(homeFile), 'home-posts', articles.slice(0, 3).map((a, i) => blogCard(a, i, 'h3')).join('\n'), homeFile));
+console.log(`✓ / : ${Math.min(3, articles.length)} dernier(s) article(s)`);
+
 const projetsFile = 'projets.html';
 write(projetsFile, replaceBetween(read(projetsFile), 'project-cards', projects.map(projectCard).join('\n'), projetsFile));
 console.log(`✓ /projets : ${projects.length} carte(s) de projet`);
@@ -344,7 +351,8 @@ console.log(`✓ /projets : ${projects.length} carte(s) de projet`);
 
 const latest = articles[0]?.date;
 const pages = [
-  ['/', null], ['/a-propos', null], ['/services', null], ['/projets', null],
+  ['/', latest], ['/intranet-sharepoint', null], ['/etude-de-cas-cdc-hub', null],
+  ['/a-propos', null], ['/services', null], ['/projets', null],
   ['/blog/', latest], ['/contact', null],
   ...articles.map((a) => [`/blog/${a.slug}/`, (a.updated || a.date || '').slice(0, 10)]),
 ];

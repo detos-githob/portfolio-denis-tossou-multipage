@@ -20,7 +20,9 @@
  */
 
 const SERVICE_LABELS = {
-  developpement: 'Développement web',
+  intranet: 'Intranet SharePoint / Microsoft 365',
+  automatisation: 'Automatisation (Power Automate / Power Apps)',
+  developpement: 'Site ou application web',
   design: 'Design graphique / Identité visuelle',
   marketing: 'Marketing digital / Réseaux sociaux',
   autre: 'Autre / Plusieurs services',
