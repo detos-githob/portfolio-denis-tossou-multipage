@@ -481,3 +481,42 @@ if (waFloat) {
     waFloat.classList.toggle('is-visible', window.scrollY > 300);
   }, {passive:true});
 }
+
+/* ========================= MODE SOMBRE — bouton de bascule =========================
+   Le thème initial est posé par le petit script du <head> (choix mémorisé,
+   sinon réglage de l'appareil). Ici : bascule + mémorisation du choix. */
+const themeToggle = document.getElementById('themeToggle');
+(function initTheme(){
+  const root = document.documentElement;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  function syncUI(){
+    const dark = root.getAttribute('data-theme') === 'dark';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
+      themeToggle.setAttribute('aria-pressed', String(dark));
+    }
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0f1216' : '#ffffff');
+  }
+  function setTheme(theme, remember){
+    root.classList.add('theme-anim');
+    root.setAttribute('data-theme', theme);
+    setTimeout(()=> root.classList.remove('theme-anim'), 350);
+    if (remember) { try { localStorage.setItem('theme', theme); } catch (e) {} }
+    syncUI();
+  }
+  if (themeToggle) {
+    themeToggle.addEventListener('click', ()=>{
+      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+  // Sans choix mémorisé, on suit les changements du réglage de l'appareil
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', (e)=>{
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (saved !== 'dark' && saved !== 'light') setTheme(e.matches ? 'dark' : 'light', false);
+    });
+  }
+  syncUI();
+})();
